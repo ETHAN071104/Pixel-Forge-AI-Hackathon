@@ -1,0 +1,32 @@
+{
+  "package_id": "stepaway-motion",
+  "status": "final-director-part-2",
+  "search_required": false,
+  "asset_strategy": "Asset-free motion graphics only; every composition has an empty asset_needs array, so the sourcing phase is skipped.",
+  "compositions": [
+    {
+      "id": "stepaway-hook",
+      "duration_s": 8,
+      "category": "kinetic-type",
+      "shot_plan": "shot-plans/stepaway-hook.json"
+    },
+    {
+      "id": "stepaway-pillars",
+      "duration_s": 8,
+      "category": "kinetic-type",
+      "shot_plan": "shot-plans/stepaway-pillars.json"
+    },
+    {
+      "id": "stepaway-architecture",
+      "duration_s": 12,
+      "category": "kinetic-type",
+      "shot_plan": "shot-plans/stepaway-architecture.json"
+    },
+    {
+      "id": "stepaway-ending",
+      "duration_s": 6,
+      "category": "kinetic-type",
+      "shot_plan": "shot-plans/stepaway-ending.json"
+    }
+  ]
+}

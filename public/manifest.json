@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Screen Wellness",
+  "version": "0.5.1",
+  "description": "Privacy-first browser wellness with local controls, adaptive reminders, and verified Break Mode.",
+  "permissions": ["idle", "storage"],
+  "icons": {
+    "16": "icons/screen-wellness.png",
+    "32": "icons/screen-wellness.png",
+    "48": "icons/screen-wellness.png",
+    "128": "icons/screen-wellness.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/screen-wellness.png",
+      "32": "icons/screen-wellness.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Screen Wellness"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/screen-wellness.png"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

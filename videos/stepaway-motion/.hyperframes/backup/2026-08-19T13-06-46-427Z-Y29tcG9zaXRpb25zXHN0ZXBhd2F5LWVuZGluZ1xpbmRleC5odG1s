@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>StepAway — Ending</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --canvas: #f6f7f4;
+        --ink: #171a1c;
+        --ink-muted: #667176;
+        --blue: #6a8fdb;
+        --teal: #5f9d8d;
+        --teal-ink: #4d8274;
+        --teal-soft: #ddece7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      #stepaway-ending-clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .frame-fill {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--canvas);
+      }
+
+      .ambient-glow {
+        position: absolute;
+        left: 710px;
+        top: 270px;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--teal-soft) 0%, rgba(221, 236, 231, 0) 70%);
+        opacity: 0.62;
+        transform-origin: 50% 50%;
+      }
+
+      .safe-content {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        padding: 96px 128px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lockup {
+        position: absolute;
+        left: 460px;
+        top: 260px;
+        display: flex;
+        width: 1000px;
+        height: 520px;
+        padding-top: 64px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .wordmark {
+        display: block;
+        width: 800px;
+        height: 150px;
+        color: var(--ink);
+        font-size: 122px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        transform-origin: 50% 50%;
+      }
+
+      .accent-rule {
+        display: block;
+        width: 400px;
+        height: 2px;
+        margin-top: 18px;
+        background: var(--blue);
+        transform-origin: 0 50%;
+      }
+
+      .tagline {
+        display: flex;
+        width: 880px;
+        height: 70px;
+        margin-top: 34px;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        font-size: 44px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+
+      .signature {
+        display: flex;
+        width: 680px;
+        height: 48px;
+        margin-top: 52px;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-muted);
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.015em;
+      }
+
+      .signature-emphasis {
+        color: var(--ink-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ri7l" id="stage" data-composition-id="stepaway-ending" data-start="0" data-duration="18" data-fps="30" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-f6jl" id="stepaway-ending-clip" class="clip" data-start="0" data-duration="6" data-track-index="0">
+        <div data-hf-id="hf-x8ej" class="frame-fill">
+          <div data-hf-id="hf-er5u" id="ending-glow" class="ambient-glow" aria-hidden="true"></div>
+          <div data-hf-id="hf-b0of" class="safe-content">
+            <div data-hf-id="hf-6jvi" class="lockup">
+              <div data-hf-id="hf-rhfq" id="ending-wordmark" class="wordmark">StepAway</div>
+              <div data-hf-id="hf-c51k" id="ending-rule" class="accent-rule" aria-hidden="true"></div>
+              <div data-hf-id="hf-woy0" id="ending-tagline" class="tagline">Breaks that actually happen.</div>
+              <div data-hf-id="hf-wyhn" id="ending-signature" class="signature">
+                <span data-hf-id="hf-rpdf" id="ending-privacy" class="signature-emphasis">Privacy-first.</span>&#160;Local.&#160;<span data-hf-id="hf-fu1i" id="ending-verified" class="signature-emphasis">Verified.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#ending-wordmark",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" },
+          0.0,
+        );
+        tl.fromTo(
+          "#ending-tagline",
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+          2.2,
+        );
+        tl.fromTo(
+          "#ending-rule",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.55, ease: "power3.out" },
+          2.5,
+        );
+        tl.fromTo(
+          "#ending-signature",
+          { opacity: 0, y: 18, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" },
+          4.3,
+        );
+        tl.fromTo(
+          "#ending-privacy, #ending-verified",
+          { color: "#667176" },
+          { color: "#4D8274", duration: 0.4, ease: "power2.out" },
+          4.6,
+        );
+        tl.fromTo(
+          "#ending-glow",
+          { scale: 1 },
+          {
+            scale: 1.012,
+            duration: 0.45,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: 1,
+          },
+          4.8,
+        );
+
+        tl.seek(0);
+        window.__timelines["stepaway-ending"] = tl;
+      })();
+    </script>
+  </body>
+</html>

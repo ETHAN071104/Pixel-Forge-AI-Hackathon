@@ -1,0 +1,217 @@
+{
+  "category": "kinetic-type",
+  "duration_s": 6,
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "Calm premium privacy-first closing signature on a light off-white canvas, with a centered deep charcoal wordmark, soft blue and muted teal details, a barely perceptible warm neutral background glow, generous negative space, and restrained Apple wellness / Screen Time-inspired polish. No product UI, cyberpunk, neon AI styling, dashboards, gaming aesthetics, generic blue gradients, chaotic motion, excessive icons, or sourced media.",
+  "palette": [
+    "#F6F7F4",
+    "#FCFDFB",
+    "#171A1C",
+    "#667176",
+    "#6A8FDB",
+    "#DDE8F8",
+    "#5F9D8D",
+    "#DDECE7",
+    "#D8D7D0",
+    "#C8D1D0"
+  ],
+  "font": "Helvetica Neue",
+  "beats": [
+    10,
+    62,
+    74,
+    124,
+    136,
+    166
+  ],
+  "export": "mp4",
+  "asset_needs": [],
+  "shot_brief": "The centered StepAway wordmark arrives first, the promise settles beneath it, and the privacy signature completes the final frame. The dominant motion idea is a quiet three-level lockup assembly: restrained fade-and-scale entrances, one elegant accent line sweep, and a slow background breath that ends calm and fully legible rather than dramatically.",
+  "block": "titlecard-lockup",
+  "customize": {
+    "reuse_mode": "Add the catalog lockup block and replace its content with the StepAway wordmark, tagline, and privacy signature; preserve its centered hierarchy and seek-safe finite ending behavior.",
+    "copy": {
+      "wordmark": "StepAway",
+      "tagline": "Breaks that actually happen.",
+      "signature": "Privacy-first. Local. Verified."
+    },
+    "coordinate_system": "1920x1080 pixels; x/y are top-left coordinates",
+    "safe_area": {
+      "x": 128,
+      "y": 96,
+      "w": 1664,
+      "h": 888
+    },
+    "layout": {
+      "alignment": "center",
+      "lockup_box": {
+        "x": 460,
+        "y": 260,
+        "w": 1000,
+        "h": 520
+      },
+      "wordmark_box": {
+        "x": 560,
+        "y": 324,
+        "w": 800,
+        "h": 150
+      },
+      "accent_rule_box": {
+        "x": 760,
+        "y": 492,
+        "w": 400,
+        "h": 2
+      },
+      "tagline_box": {
+        "x": 520,
+        "y": 528,
+        "w": 880,
+        "h": 70
+      },
+      "signature_box": {
+        "x": 620,
+        "y": 650,
+        "w": 680,
+        "h": 48
+      },
+      "ambient_glow_box": {
+        "x": 710,
+        "y": 270,
+        "w": 500,
+        "h": 500
+      }
+    },
+    "typography": {
+      "family": "Helvetica Neue, Helvetica, Arial, sans-serif",
+      "wordmark": {
+        "size_px": 122,
+        "weight": 700,
+        "line_height": 1,
+        "tracking_em": -0.035,
+        "color": "#171A1C"
+      },
+      "tagline": {
+        "size_px": 44,
+        "weight": 400,
+        "line_height": 1.15,
+        "tracking_em": -0.01,
+        "color": "#171A1C"
+      },
+      "signature": {
+        "size_px": 28,
+        "weight": 400,
+        "line_height": 1.2,
+        "tracking_em": 0.015,
+        "color": "#667176"
+      }
+    },
+    "colors": {
+      "canvas": "#F6F7F4",
+      "ink": "#171A1C",
+      "ink_muted": "#667176",
+      "rule": "#6A8FDB",
+      "signature_emphasis": "#5F9D8D",
+      "ambient_glow": "#DDECE7"
+    },
+    "motion": {
+      "dominant_motif": "quiet three-level lockup assembly",
+      "gsap_defaults": {
+        "ease_in": "power2.in",
+        "ease_out": "power3.out"
+      },
+      "entry": {
+        "opacity_from": 0,
+        "y_from_px": 28,
+        "scale_from": 0.985
+      },
+      "timeline_frames": [
+        {
+          "range": [
+            0,
+            66
+          ],
+          "action": "Reveal StepAway by frame 10, settle it at the center, and keep it visible."
+        },
+        {
+          "range": [
+            66,
+            129
+          ],
+          "action": "Reveal the tagline below the persistent wordmark and sweep the blue accent rule left-to-right."
+        },
+        {
+          "range": [
+            129,
+            180
+          ],
+          "action": "Reveal the privacy signature, shift Privacy-first and Verified to #5F9D8D, then run one finite 1.000 to 1.012 to 1.000 ambient breath."
+        }
+      ],
+      "pattern_interrupt": "At frame 129 change only the information scale by adding the small privacy signature beneath the existing lockup.",
+      "exit": "No fade to black or dramatic scale; hold the full product signature through frame 180.",
+      "prohibited": [
+        "logo pieces",
+        "glow burst",
+        "bounce",
+        "rotation",
+        "random motion",
+        "infinite animation"
+      ]
+    }
+  },
+  "content": {
+    "scenes": [
+      {
+        "id": "ending-wordmark",
+        "start": 0,
+        "end": 2.2,
+        "text": "StepAway",
+        "emphasis_words": [
+          "StepAway"
+        ],
+        "emotion": "calm recognition",
+        "motion": "centered wordmark enters with fade_in, restrained scale_grow, and a subtle background hold_breath; retain it in place through the rest of the composition",
+        "beats": [
+          10,
+          62
+        ]
+      },
+      {
+        "id": "ending-tagline",
+        "start": 2.2,
+        "end": 4.3,
+        "text": "Breaks that actually happen.",
+        "emphasis_words": [
+          "actually happen"
+        ],
+        "emotion": "confident promise",
+        "motion": "retain the StepAway wordmark; tagline enters below with fade_in and a light slide_bottom, followed by one soft blue underline_sweep",
+        "beats": [
+          74,
+          124
+        ]
+      },
+      {
+        "id": "ending-signature",
+        "start": 4.3,
+        "end": 6,
+        "text": "Privacy-first. Local. Verified.",
+        "emphasis_words": [
+          "Privacy-first",
+          "Verified"
+        ],
+        "emotion": "trusted closure",
+        "motion": "retain the wordmark and tagline; supporting line fades in at smaller scale with a light y-offset, color_shift the first and final terms to muted teal, and hold the complete lockup with no dramatic exit",
+        "beats": [
+          136,
+          166
+        ]
+      }
+    ]
+  }
+}

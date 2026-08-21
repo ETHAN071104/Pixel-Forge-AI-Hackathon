@@ -1,0 +1,298 @@
+{
+  "category": "kinetic-type",
+  "duration_s": 8,
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "Calm premium privacy-first framework graphic on a light off-white canvas, using deep charcoal type, soft blue and muted teal accents, subtly warm card surfaces, precise spacing, and restrained Apple wellness / Screen Time-inspired motion. Three clean cards or columns only; minimal iconography is optional. No product UI, cyberpunk, neon AI styling, dashboards, gaming aesthetics, generic blue gradients, chaotic motion, excessive icons, or sourced media.",
+  "palette": [
+    "#F6F7F4",
+    "#FCFDFB",
+    "#171A1C",
+    "#667176",
+    "#6A8FDB",
+    "#DDE8F8",
+    "#5F9D8D",
+    "#DDECE7",
+    "#D8D7D0",
+    "#C8D1D0"
+  ],
+  "font": "Helvetica Neue",
+  "beats": [
+    10,
+    48,
+    88,
+    128,
+    168,
+    204
+  ],
+  "export": "mp4",
+  "asset_needs": [],
+  "shot_brief": "The headline establishes a three-part product model, then Observe, Intervene, and Verify arrive one at a time as evenly weighted cards before snapping into a calm, aligned framework. The dominant motion idea is progressive alignment: each card rises and fades into its final column while a quiet connector line extends across the set, ending with all three labels and descriptions readable together.",
+  "block": "grid-card-assemble",
+  "customize": {
+    "reuse_mode": "Add the catalog block and reduce it to three equal cards in one row; customize its data, spacing, palette, typography, and ordered card entrance while preserving the block's seek-safe assembly timeline.",
+    "copy": {
+      "headline": "Observe. Intervene. Verify.",
+      "cards": [
+        {
+          "title": "Observe",
+          "body": "Tracks active browser use locally."
+        },
+        {
+          "title": "Intervene",
+          "body": "Starts gentle, then escalates when needed."
+        },
+        {
+          "title": "Verify",
+          "body": "Uses on-device vision to confirm a real break."
+        }
+      ]
+    },
+    "coordinate_system": "1920x1080 pixels; x/y are top-left coordinates",
+    "safe_area": {
+      "x": 128,
+      "y": 96,
+      "w": 1664,
+      "h": 888
+    },
+    "layout": {
+      "headline_box": {
+        "x": 128,
+        "y": 108,
+        "w": 1664,
+        "h": 112
+      },
+      "cards_row_box": {
+        "x": 128,
+        "y": 300,
+        "w": 1664,
+        "h": 500
+      },
+      "card_gap_px": 52,
+      "card_padding_px": 40,
+      "cards": [
+        {
+          "id": "observe",
+          "x": 128,
+          "y": 300,
+          "w": 520,
+          "h": 500,
+          "accent": "#6A8FDB"
+        },
+        {
+          "id": "intervene",
+          "x": 700,
+          "y": 300,
+          "w": 520,
+          "h": 500,
+          "accent": "#6A8FDB"
+        },
+        {
+          "id": "verify",
+          "x": 1272,
+          "y": 300,
+          "w": 520,
+          "h": 500,
+          "accent": "#5F9D8D"
+        }
+      ],
+      "connector_rule_box": {
+        "x": 168,
+        "y": 856,
+        "w": 1584,
+        "h": 2
+      },
+      "card_radius_px": 28,
+      "border_width_px": 2,
+      "shadow": "0 24px 70px rgba(33, 46, 48, 0.10)",
+      "icon_policy": "No icons by default; typography and one narrow accent rule per card carry the framework."
+    },
+    "typography": {
+      "family": "Helvetica Neue, Helvetica, Arial, sans-serif",
+      "headline": {
+        "size_px": 72,
+        "weight": 700,
+        "line_height": 1.08,
+        "tracking_em": -0.025,
+        "color": "#171A1C"
+      },
+      "card_title": {
+        "size_px": 48,
+        "weight": 700,
+        "line_height": 1.05,
+        "tracking_em": -0.02,
+        "color": "#171A1C"
+      },
+      "card_body": {
+        "size_px": 30,
+        "weight": 400,
+        "line_height": 1.35,
+        "tracking_em": 0,
+        "color": "#667176"
+      }
+    },
+    "colors": {
+      "canvas": "#F6F7F4",
+      "card_surface": "#FCFDFB",
+      "ink": "#171A1C",
+      "ink_muted": "#667176",
+      "observe_intervene_accent": "#6A8FDB",
+      "verify_accent": "#5F9D8D",
+      "border": "#C8D1D0"
+    },
+    "motion": {
+      "dominant_motif": "progressive card alignment",
+      "gsap_defaults": {
+        "ease_in": "power2.in",
+        "ease_out": "power3.out"
+      },
+      "card_entry": {
+        "opacity_from": 0,
+        "y_from_px": 28,
+        "scale_from": 0.985,
+        "duration_frames": 18
+      },
+      "timeline_frames": [
+        {
+          "range": [
+            0,
+            48
+          ],
+          "action": "Reveal the headline and move it into its fixed top position."
+        },
+        {
+          "range": [
+            48,
+            88
+          ],
+          "action": "Assemble the Observe card at its final left-column coordinates and keep it visible."
+        },
+        {
+          "range": [
+            88,
+            128
+          ],
+          "action": "Assemble the Intervene card at its final center-column coordinates and keep both cards visible."
+        },
+        {
+          "range": [
+            128,
+            168
+          ],
+          "action": "Assemble the Verify card at its final right-column coordinates and keep all three cards visible."
+        },
+        {
+          "range": [
+            168,
+            204
+          ],
+          "action": "Sweep the connector rule left-to-right and settle all cards to exactly the same baseline."
+        },
+        {
+          "range": [
+            204,
+            240
+          ],
+          "action": "Hold the complete three-card framework fully readable; run one finite 1.000 to 1.008 to 1.000 group breath."
+        }
+      ],
+      "pattern_interrupt": "At frame 168 change only the composition from sequential focus to equal three-card emphasis by completing the connector rule.",
+      "exit": "No card dispersal; hold the aligned framework through frame 240.",
+      "prohibited": [
+        "card rotation",
+        "bounce",
+        "icon bursts",
+        "random stagger",
+        "infinite animation"
+      ]
+    }
+  },
+  "content": {
+    "scenes": [
+      {
+        "id": "pillars-headline",
+        "start": 0,
+        "end": 1.6,
+        "text": "Observe. Intervene. Verify.",
+        "emphasis_words": [
+          "Observe",
+          "Verify"
+        ],
+        "emotion": "clear orientation",
+        "motion": "centered word_reveal with fade_in and a light slide_bottom; color_shift the first and third terms to the two accents, then reduce scale and move into the stable heading position",
+        "beats": [
+          10,
+          48
+        ]
+      },
+      {
+        "id": "pillar-observe",
+        "start": 1.6,
+        "end": 2.95,
+        "text": "Observe\nTracks active browser use locally.",
+        "emphasis_words": [
+          "Observe",
+          "locally"
+        ],
+        "emotion": "attentive",
+        "motion": "first card enters with fade_in, restrained scale_grow, and a light y-offset; settle into the left column and remain present for subsequent scenes",
+        "beats": [
+          48,
+          88
+        ]
+      },
+      {
+        "id": "pillar-intervene",
+        "start": 2.95,
+        "end": 4.3,
+        "text": "Intervene\nStarts gentle, then escalates when needed.",
+        "emphasis_words": [
+          "Intervene",
+          "gentle"
+        ],
+        "emotion": "measured progression",
+        "motion": "second card enters with fade_in, restrained scale_grow, and a light y-offset; settle into the center column while the Observe card remains stable",
+        "beats": [
+          88,
+          128
+        ]
+      },
+      {
+        "id": "pillar-verify",
+        "start": 4.3,
+        "end": 5.6,
+        "text": "Verify\nUses on-device vision to confirm a real break.",
+        "emphasis_words": [
+          "Verify",
+          "on-device"
+        ],
+        "emotion": "trustworthy confirmation",
+        "motion": "third card enters with fade_in, restrained scale_grow, and a light y-offset; settle into the right column while the first two cards remain stable",
+        "beats": [
+          128,
+          168
+        ]
+      },
+      {
+        "id": "pillars-aligned",
+        "start": 5.6,
+        "end": 8,
+        "text": "Observe. Intervene. Verify.\nTracks active browser use locally.\nStarts gentle, then escalates when needed.\nUses on-device vision to confirm a real break.",
+        "emphasis_words": [
+          "Observe. Intervene. Verify.",
+          "on-device"
+        ],
+        "emotion": "coherent framework",
+        "motion": "retain all three cards in one aligned row; run a restrained connector underline_sweep from left to right, add one subtle scale_pulse across the card headers, and hold the full framework readable to the end",
+        "beats": [
+          168,
+          204
+        ]
+      }
+    ]
+  }
+}

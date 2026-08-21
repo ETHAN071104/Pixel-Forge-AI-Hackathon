@@ -1,0 +1,233 @@
+{
+  "category": "kinetic-type",
+  "duration_s": 8,
+  "fps": 30,
+  "canvas": {
+    "w": 1920,
+    "h": 1080,
+    "aspect": "16:9"
+  },
+  "style": "Calm premium privacy-first product typography on a light off-white canvas, with deep charcoal type, soft blue and muted teal accents, strong negative space, a barely perceptible soft glow, and restrained Apple wellness / Screen Time-inspired polish. No product UI, cyberpunk, neon AI styling, dashboards, gaming aesthetics, generic blue gradients, chaotic motion, excessive icons, or sourced media.",
+  "palette": [
+    "#F6F7F4",
+    "#FCFDFB",
+    "#171A1C",
+    "#667176",
+    "#6A8FDB",
+    "#DDE8F8",
+    "#5F9D8D",
+    "#DDECE7",
+    "#D8D7D0",
+    "#C8D1D0"
+  ],
+  "font": "Helvetica Neue",
+  "beats": [
+    12,
+    68,
+    78,
+    158,
+    168,
+    222
+  ],
+  "export": "mp4",
+  "asset_needs": [],
+  "shot_brief": "The viewer first meets a familiar limitation in large centered type, then a clean contrast beat replaces it with StepAway's promise before resolving into a spacious wordmark lockup. The dominant motion idea is a restrained contrast handoff: each statement enters with a short fade-and-y rise, a fine accent line sweeps to mark the change, and the final lockup settles with a nearly imperceptible scale breath.",
+  "block": "titlecard-calm",
+  "customize": {
+    "reuse_mode": "Add the catalog block and customize it as three deterministic sequential title states inside one 8-second composition; preserve the block's calm spacing and seek-safe timeline structure.",
+    "copy": {
+      "state_1": "Most break apps remind you.",
+      "state_2": "StepAway makes sure the break actually happens.",
+      "wordmark": "StepAway",
+      "subtitle": "A privacy-first wellness extension."
+    },
+    "coordinate_system": "1920x1080 pixels; x/y are top-left coordinates",
+    "safe_area": {
+      "x": 128,
+      "y": 96,
+      "w": 1664,
+      "h": 888
+    },
+    "layout": {
+      "alignment": "center",
+      "hero_frame": {
+        "x": 240,
+        "y": 210,
+        "w": 1440,
+        "h": 660
+      },
+      "state_1_box": {
+        "x": 260,
+        "y": 380,
+        "w": 1400,
+        "h": 160
+      },
+      "state_2_box": {
+        "x": 260,
+        "y": 350,
+        "w": 1400,
+        "h": 220
+      },
+      "lockup_wordmark_box": {
+        "x": 560,
+        "y": 326,
+        "w": 800,
+        "h": 150
+      },
+      "lockup_rule_box": {
+        "x": 760,
+        "y": 492,
+        "w": 400,
+        "h": 2
+      },
+      "lockup_subtitle_box": {
+        "x": 520,
+        "y": 522,
+        "w": 880,
+        "h": 64
+      },
+      "ambient_glow_box": {
+        "x": 660,
+        "y": 250,
+        "w": 600,
+        "h": 600
+      }
+    },
+    "typography": {
+      "family": "Helvetica Neue, Helvetica, Arial, sans-serif",
+      "state_1": {
+        "size_px": 92,
+        "weight": 400,
+        "line_height": 1.08,
+        "tracking_em": -0.025,
+        "color": "#171A1C"
+      },
+      "state_2": {
+        "size_px": 76,
+        "weight": 700,
+        "line_height": 1.1,
+        "tracking_em": -0.025,
+        "color": "#171A1C"
+      },
+      "wordmark": {
+        "size_px": 116,
+        "weight": 700,
+        "line_height": 1,
+        "tracking_em": -0.035,
+        "color": "#171A1C"
+      },
+      "subtitle": {
+        "size_px": 34,
+        "weight": 400,
+        "line_height": 1.25,
+        "tracking_em": 0,
+        "color": "#667176"
+      }
+    },
+    "colors": {
+      "canvas": "#F6F7F4",
+      "ink": "#171A1C",
+      "ink_muted": "#667176",
+      "guidance_accent": "#6A8FDB",
+      "local_verified_accent": "#5F9D8D",
+      "hairline": "#C8D1D0",
+      "ambient_glow": "#DDE8F8"
+    },
+    "motion": {
+      "dominant_motif": "restrained contrast handoff",
+      "gsap_defaults": {
+        "ease_in": "power2.in",
+        "ease_out": "power3.out"
+      },
+      "entry": {
+        "opacity_from": 0,
+        "y_from_px": 28,
+        "scale_from": 0.985
+      },
+      "timeline_frames": [
+        {
+          "range": [
+            0,
+            78
+          ],
+          "action": "Reveal and hold state 1; animate 'remind' to #6A8FDB, then fade the state out over the final 10 frames."
+        },
+        {
+          "range": [
+            78,
+            168
+          ],
+          "action": "Reveal and hold state 2; use #5F9D8D only on 'StepAway' and keep 'actually happens' in #171A1C; exit with a 1.015 scale and fade."
+        },
+        {
+          "range": [
+            168,
+            240
+          ],
+          "action": "Assemble the final lockup, sweep the rule left-to-right, then run one finite 1.000 to 1.015 to 1.000 ambient breath."
+        }
+      ],
+      "pattern_interrupt": "At frame 78 change only the emphasis accent from guidance blue to verified teal as the contrast statement replaces the reminder.",
+      "exit": "No dramatic exit; hold the complete lockup readable through frame 240.",
+      "prohibited": [
+        "bounce",
+        "rotation",
+        "glitch",
+        "particles",
+        "random motion",
+        "infinite animation"
+      ]
+    }
+  },
+  "content": {
+    "scenes": [
+      {
+        "id": "hook-reminder",
+        "start": 0,
+        "end": 2.6,
+        "text": "Most break apps remind you.",
+        "emphasis_words": [
+          "remind"
+        ],
+        "emotion": "recognition",
+        "motion": "fade_in plus a light slide_bottom word_reveal; hold fully readable, shift 'remind' to soft blue, then fade_out with a restrained underline_sweep handoff",
+        "beats": [
+          12,
+          68
+        ]
+      },
+      {
+        "id": "hook-contrast",
+        "start": 2.6,
+        "end": 5.6,
+        "text": "StepAway makes sure the break actually happens.",
+        "emphasis_words": [
+          "StepAway",
+          "actually happens"
+        ],
+        "emotion": "confident reassurance",
+        "motion": "fade_in with a small scale_grow and light y-offset; color_shift the two emphasis phrases to muted teal and deep charcoal, hold clearly, then scale_out very slightly",
+        "beats": [
+          78,
+          158
+        ]
+      },
+      {
+        "id": "hook-lockup",
+        "start": 5.6,
+        "end": 8,
+        "text": "StepAway\nA privacy-first wellness extension.",
+        "emphasis_words": [
+          "StepAway",
+          "privacy-first"
+        ],
+        "emotion": "calm resolution",
+        "motion": "centered lockup enters with fade_in and restrained scale_grow; a soft accent line sweeps beneath the wordmark, followed by a subtle hold_breath with no dramatic exit",
+        "beats": [
+          168,
+          222
+        ]
+      }
+    ]
+  }
+}

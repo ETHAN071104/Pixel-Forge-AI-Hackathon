@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>StepAway — Hook</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --canvas: #f6f7f4;
+        --surface: #fcfdfb;
+        --ink: #171a1c;
+        --ink-muted: #667176;
+        --blue: #6a8fdb;
+        --blue-ink: #5876b6;
+        --blue-soft: #dde8f8;
+        --teal: #5f9d8d;
+        --teal-ink: #4d8274;
+        --hairline: #c8d1d0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      #stepaway-hook-clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .frame-fill {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--canvas);
+      }
+
+      .ambient-glow {
+        position: absolute;
+        left: 660px;
+        top: 250px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--blue-soft) 0%, rgba(221, 232, 248, 0) 69%);
+        opacity: 0.5;
+        transform-origin: 50% 50%;
+      }
+
+      .safe-content {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        padding: 96px 128px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .statement {
+        position: absolute;
+        display: flex;
+        width: 1400px;
+        min-height: 220px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transform-origin: 50% 50%;
+      }
+
+      .statement-one {
+        font-size: 92px;
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .statement-two {
+        font-size: 76px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .word-blue {
+        color: var(--ink);
+      }
+
+      .word-teal {
+        color: var(--teal-ink);
+      }
+
+      .handoff-rule {
+        position: absolute;
+        left: 760px;
+        top: 588px;
+        display: block;
+        width: 400px;
+        height: 2px;
+        background: var(--blue);
+        transform-origin: 0 50%;
+      }
+
+      .lockup {
+        position: absolute;
+        left: 460px;
+        top: 260px;
+        display: flex;
+        width: 1000px;
+        height: 520px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transform-origin: 50% 50%;
+      }
+
+      .wordmark {
+        display: block;
+        width: 800px;
+        min-height: 150px;
+        color: var(--ink);
+        font-size: 116px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.035em;
+      }
+
+      .lockup-rule {
+        display: block;
+        width: 400px;
+        height: 2px;
+        margin-top: 16px;
+        background: var(--blue);
+        transform-origin: 0 50%;
+      }
+
+      .subtitle {
+        display: block;
+        width: 880px;
+        min-height: 64px;
+        margin-top: 28px;
+        color: var(--ink-muted);
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-qlhj" id="stage" data-composition-id="stepaway-hook" data-start="0" data-duration="8" data-fps="30" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-vq2v" id="stepaway-hook-clip" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <div data-hf-id="hf-x8ej" class="frame-fill">
+          <div data-hf-id="hf-42o6" id="hook-glow" class="ambient-glow" aria-hidden="true"></div>
+          <div data-hf-id="hf-b0of" class="safe-content">
+            <div data-hf-id="hf-7ye2" id="hook-state-one" class="statement statement-one">
+              Most break apps&#160;<span data-hf-id="hf-2wiw" id="hook-remind" class="word-blue">remind</span>&#160;you.
+            </div>
+            <div data-hf-id="hf-rfml" id="hook-handoff-rule" class="handoff-rule" aria-hidden="true"></div>
+            <div data-hf-id="hf-ao71" id="hook-state-two" class="statement statement-two">
+              <span data-hf-id="hf-rmo0" class="word-teal">StepAway</span>&#160;makes sure the break actually happens.
+            </div>
+            <div data-hf-id="hf-bkbc" id="hook-lockup" class="lockup">
+              <div data-hf-id="hf-te7j" class="wordmark">StepAway</div>
+              <div data-hf-id="hf-p15f" id="hook-lockup-rule" class="lockup-rule" aria-hidden="true"></div>
+              <div data-hf-id="hf-y9js" id="hook-subtitle" class="subtitle">A privacy-first wellness extension.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#hook-state-one",
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          0.05,
+        );
+        tl.fromTo(
+          "#hook-remind",
+          { color: "#171A1C" },
+          { color: "#5876B6", duration: 0.4, ease: "power2.out" },
+          1.1,
+        );
+        tl.fromTo(
+          "#hook-handoff-rule",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" },
+          2.0,
+        );
+        tl.to(
+          "#hook-state-one",
+          { opacity: 0, y: -18, duration: 0.333, ease: "power2.in" },
+          2.267,
+        );
+        tl.to(
+          "#hook-handoff-rule",
+          { opacity: 0, duration: 0.15, ease: "power2.in" },
+          2.45,
+        );
+
+        tl.fromTo(
+          "#hook-state-two",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" },
+          2.6,
+        );
+        tl.to(
+          "#hook-state-two",
+          { opacity: 0, scale: 1.015, duration: 0.333, ease: "power2.in" },
+          5.267,
+        );
+
+        tl.fromTo(
+          "#hook-lockup",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" },
+          5.6,
+        );
+        tl.fromTo(
+          "#hook-lockup-rule",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.55, ease: "power3.out" },
+          6.2,
+        );
+        tl.fromTo(
+          "#hook-subtitle",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+          6.35,
+        );
+        tl.fromTo(
+          "#hook-glow",
+          { scale: 1 },
+          {
+            scale: 1.015,
+            duration: 0.3,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: 1,
+          },
+          7.0,
+        );
+
+        tl.seek(0);
+        window.__timelines["stepaway-hook"] = tl;
+      })();
+    </script>
+  </body>
+</html>

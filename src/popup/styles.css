@@ -1,0 +1,349 @@
+:root {
+  --brand-blue: #6c9fdb;
+  --brand-aqua: #6cb1b5;
+  --brand-ink: #103447;
+  --brand-gradient: linear-gradient(155deg, var(--brand-blue) 0%, var(--brand-aqua) 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  color: #1d1d1f;
+  background: #f4f5f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  background:
+    radial-gradient(circle at 96% 0%, rgba(108, 159, 219, 0.17), transparent 35%),
+    radial-gradient(circle at 0% 100%, rgba(108, 177, 181, 0.12), transparent 38%),
+    #f4f5f8;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: 380px;
+  max-height: 600px;
+  padding: 22px 20px 18px;
+  overflow-y: auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.app-mark {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(68, 126, 151, 0.22);
+  object-fit: cover;
+}
+
+.brand-name,
+h1,
+h2,
+.session-primary span,
+.session-primary strong,
+.adaptive-card p,
+.privacy-note {
+  margin: 0;
+}
+
+.brand-name {
+  margin-bottom: 2px;
+  color: #44738e;
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.session-card {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 32px rgba(42, 52, 78, 0.08);
+}
+
+.session-primary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.session-primary span {
+  padding-bottom: 5px;
+  color: #6e6e73;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.session-primary strong {
+  font-size: 38px;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.session-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #e9eaf0;
+}
+
+.session-details > div {
+  display: grid;
+  gap: 5px;
+}
+
+.session-details span {
+  color: #78787e;
+  font-size: 11px;
+}
+
+.session-details strong {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a5a5aa;
+}
+
+.status-active {
+  color: #27783a;
+}
+
+.status-active i {
+  background: #34a853;
+}
+
+.status-away {
+  color: #a45f0d;
+}
+
+.status-away i {
+  background: #e79224;
+}
+
+.settings-section {
+  margin-top: 22px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.section-heading span {
+  color: #85858b;
+  font-size: 10px;
+}
+
+.setting-row {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #dedfe5;
+}
+
+.setting-row > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.setting-row strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.setting-row small {
+  color: #7b7b82;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+select {
+  min-width: 92px;
+  height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid #d8d9e0;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2c2c30;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+select:disabled {
+  opacity: 0.55;
+}
+
+select:focus-visible,
+.toggle-input:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(77, 137, 168, 0.32);
+  outline-offset: 2px;
+}
+
+.toggle-input {
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid #c9cad0;
+  border-radius: 999px;
+  background: #d8d9df;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.toggle-input::before {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 2px 5px rgba(34, 38, 49, 0.2);
+  content: "";
+  transition: transform 120ms ease;
+}
+
+.toggle-input:checked {
+  border-color: var(--brand-blue);
+  background: var(--brand-gradient);
+}
+
+.toggle-input:checked::before {
+  transform: translateX(18px);
+}
+
+.toggle-input:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.adaptive-card {
+  margin-top: 18px;
+  padding: 14px 15px;
+  border: 1px solid rgba(79, 139, 159, 0.18);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(108, 159, 219, 0.11), rgba(108, 177, 181, 0.14));
+}
+
+.adaptive-card h2 {
+  margin-bottom: 7px;
+  color: #47758d;
+}
+
+.adaptive-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.adaptive-card p {
+  color: #666b79;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.break-button {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--brand-gradient);
+  box-shadow: 0 7px 18px rgba(60, 118, 145, 0.24);
+  color: var(--brand-ink);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 680;
+  transition:
+    filter 120ms ease,
+    transform 120ms ease;
+}
+
+.break-button:hover:not(:disabled) {
+  filter: saturate(1.08) brightness(0.97);
+}
+
+.break-button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.break-button:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.privacy-note {
+  min-height: 15px;
+  margin-top: 10px;
+  color: #76767d;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.privacy-note.error {
+  color: #b33d35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-input,
+  .toggle-input::before,
+  .break-button {
+    transition: none;
+  }
+}

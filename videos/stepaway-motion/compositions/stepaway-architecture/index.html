@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>StepAway — Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --canvas: #f6f7f4;
+        --surface: #fcfdfb;
+        --ink: #171a1c;
+        --ink-muted: #667176;
+        --blue: #6a8fdb;
+        --blue-ink: #5876b6;
+        --blue-soft: #dde8f8;
+        --teal: #5f9d8d;
+        --teal-ink: #4d8274;
+        --teal-soft: #ddece7;
+        --hairline: #c8d1d0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      #stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      #stepaway-architecture-clip {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .frame-fill {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--canvas);
+      }
+
+      .architecture-layout {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        padding: 96px 128px;
+        flex-direction: column;
+      }
+
+      .headline {
+        display: flex;
+        width: 1664px;
+        height: 100px;
+        align-items: center;
+        color: var(--ink);
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+
+      .headline-stepaway {
+        color: var(--teal-ink);
+      }
+
+      .flow-shell {
+        position: relative;
+        display: flex;
+        width: 1664px;
+        height: 250px;
+        margin-top: 94px;
+        align-items: flex-start;
+      }
+
+      .flow-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        width: 1664px;
+        height: 190px;
+        margin-top: 30px;
+        gap: 44px;
+      }
+
+      .flow-node {
+        display: flex;
+        width: 240px;
+        height: 190px;
+        padding: 28px 24px;
+        flex: 0 0 240px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--hairline);
+        border-radius: 28px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 29px;
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: -0.015em;
+        text-align: center;
+        transform-origin: 50% 50%;
+      }
+
+      .node-blue {
+        background: var(--blue-soft);
+      }
+
+      .node-teal {
+        background: var(--teal-soft);
+      }
+
+      .node-teal .on-device {
+        color: var(--teal-ink);
+      }
+
+      .connector-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+
+      .connector-segment {
+        position: absolute;
+        top: 123px;
+        display: block;
+        width: 44px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--blue);
+        transform-origin: 0 50%;
+      }
+
+      .connector-segment::after {
+        position: absolute;
+        top: -5px;
+        right: -1px;
+        width: 0;
+        height: 0;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-left: 10px solid currentColor;
+        color: inherit;
+        content: "";
+      }
+
+      #architecture-edge-1 {
+        left: 240px;
+        color: var(--blue-ink);
+      }
+
+      #architecture-edge-2 {
+        left: 524px;
+        color: var(--blue-ink);
+      }
+
+      #architecture-edge-3 {
+        left: 808px;
+        color: var(--blue-ink);
+      }
+
+      #architecture-edge-4 {
+        left: 1092px;
+        color: var(--blue-ink);
+      }
+
+      #architecture-edge-5 {
+        left: 1376px;
+        color: var(--blue-ink);
+      }
+
+      .privacy-block {
+        display: flex;
+        width: 1070px;
+        height: 120px;
+        margin-top: 110px;
+        align-self: center;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .privacy-row {
+        display: flex;
+        width: 1070px;
+        height: 96px;
+        gap: 40px;
+      }
+
+      .privacy-claim {
+        display: flex;
+        width: 330px;
+        height: 96px;
+        flex: 0 0 330px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--hairline);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .privacy-rule {
+        display: block;
+        width: 600px;
+        height: 2px;
+        margin-top: 22px;
+        background: var(--teal);
+        transform-origin: 0 50%;
+      }
+
+      .footer {
+        display: flex;
+        width: 880px;
+        height: 48px;
+        margin-top: 78px;
+        align-self: center;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-muted);
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .footer .on-device {
+        color: var(--teal-ink);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ecpi" id="stage" data-composition-id="stepaway-architecture" data-start="0" data-duration="12" data-fps="30" data-width="1920" data-height="1080">
+      <section data-hf-id="hf-ufgi" id="stepaway-architecture-clip" class="clip" data-start="0" data-duration="12" data-track-index="0">
+        <div data-hf-id="hf-x8ej" class="frame-fill">
+          <div data-hf-id="hf-2ggk" class="architecture-layout">
+            <div data-hf-id="hf-fqqo" id="architecture-headline" class="headline">
+              How&#160;<span data-hf-id="hf-6fyy" class="headline-stepaway">StepAway</span>&#160;works
+            </div>
+
+            <div data-hf-id="hf-z6qh" class="flow-shell">
+              <div data-hf-id="hf-aify" class="connector-layer" aria-hidden="true">
+                <div data-hf-id="hf-z9xi" id="architecture-edge-1" class="connector-segment"></div>
+                <div data-hf-id="hf-vbth" id="architecture-edge-2" class="connector-segment"></div>
+                <div data-hf-id="hf-ym4s" id="architecture-edge-3" class="connector-segment"></div>
+                <div data-hf-id="hf-i1n7" id="architecture-edge-4" class="connector-segment"></div>
+                <div data-hf-id="hf-e3j6" id="architecture-edge-5" class="connector-segment"></div>
+              </div>
+              <div data-hf-id="hf-ie8n" class="flow-row">
+                <div data-hf-id="hf-57b7" id="architecture-node-1" class="flow-node node-blue">Browser Activity</div>
+                <div data-hf-id="hf-1gtw" id="architecture-node-2" class="flow-node node-blue">Local Timing Engine</div>
+                <div data-hf-id="hf-3fkv" id="architecture-node-3" class="flow-node">Progressive Intervention</div>
+                <div data-hf-id="hf-7sh2" id="architecture-node-4" class="flow-node">Break Mode</div>
+                <div data-hf-id="hf-f3fg" id="architecture-node-5" class="flow-node node-teal">
+                  <span data-hf-id="hf-458b"><span data-hf-id="hf-jozl" class="on-device">On-device</span> Presence Verification</span>
+                </div>
+                <div data-hf-id="hf-9i7o" id="architecture-node-6" class="flow-node node-teal">Verified Break</div>
+              </div>
+            </div>
+
+            <div data-hf-id="hf-f7k0" class="privacy-block">
+              <div data-hf-id="hf-mjf3" class="privacy-row">
+                <div data-hf-id="hf-3zfx" id="privacy-claim-1" class="privacy-claim">No backend</div>
+                <div data-hf-id="hf-0hso" id="privacy-claim-2" class="privacy-claim">No footage stored</div>
+                <div data-hf-id="hf-78n1" id="privacy-claim-3" class="privacy-claim">No cloud inference</div>
+              </div>
+              <div data-hf-id="hf-rv8z" id="privacy-rule" class="privacy-rule" aria-hidden="true"></div>
+            </div>
+
+            <div data-hf-id="hf-fh2u" id="architecture-footer" class="footer">
+              All processing stays&#160;<span data-hf-id="hf-z5st" class="on-device">on-device.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#architecture-headline",
+          { opacity: 0, y: 28 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          0.05,
+        );
+
+        tl.fromTo(
+          "#architecture-node-1",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          1.4,
+        );
+
+        tl.fromTo(
+          "#architecture-edge-1",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" },
+          2.4,
+        );
+        tl.fromTo(
+          "#architecture-node-2",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          2.4,
+        );
+
+        tl.fromTo(
+          "#architecture-edge-2",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" },
+          3.4,
+        );
+        tl.fromTo(
+          "#architecture-node-3",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          3.4,
+        );
+
+        tl.fromTo(
+          "#architecture-edge-3",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" },
+          4.4,
+        );
+        tl.fromTo(
+          "#architecture-node-4",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          4.4,
+        );
+
+        tl.fromTo(
+          "#architecture-edge-4",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" },
+          5.4,
+        );
+        tl.fromTo(
+          "#architecture-node-5",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          5.4,
+        );
+
+        tl.fromTo(
+          "#architecture-edge-5",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" },
+          6.6,
+        );
+        tl.fromTo(
+          "#architecture-node-6",
+          { opacity: 0, y: 28, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.533, ease: "power3.out" },
+          6.6,
+        );
+        tl.fromTo(
+          "#architecture-node-6",
+          { scale: 1 },
+          {
+            scale: 1.025,
+            duration: 0.22,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: 1,
+          },
+          7.3,
+        );
+
+        tl.to(
+          "#architecture-edge-4, #architecture-edge-5",
+          { backgroundColor: "#5F9D8D", color: "#5F9D8D", duration: 0.4, ease: "power2.out" },
+          8.0,
+        );
+        tl.fromTo(
+          "#privacy-claim-1",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+          8.0,
+        );
+        tl.fromTo(
+          "#privacy-claim-2",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+          8.733,
+        );
+        tl.fromTo(
+          "#privacy-claim-3",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+          9.533,
+        );
+        tl.fromTo(
+          "#privacy-rule",
+          { opacity: 0, scaleX: 0 },
+          { opacity: 1, scaleX: 1, duration: 0.65, ease: "power3.out" },
+          10.333,
+        );
+        tl.fromTo(
+          "#architecture-footer",
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+          10.867,
+        );
+
+        tl.seek(0);
+        window.__timelines["stepaway-architecture"] = tl;
+      })();
+    </script>
+  </body>
+</html>
