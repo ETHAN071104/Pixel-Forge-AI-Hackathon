@@ -2,3 +2,9 @@ node_modules/
 dist/
 *.log
 
+# HyperFrames preview and render output
+**/.hyperframes/backup/
+**/.thumbnails/
+videos/**/renders/
+videos/**/snapshots/
+
